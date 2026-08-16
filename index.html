@@ -117,7 +117,36 @@
       pointer-events: none;
     }
 
-    .hero-inner { position: relative; z-index: 1; max-width: 780px; }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .hero-text { max-width: 560px; }
+
+    .hero-illustration {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-illustration svg {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      filter: drop-shadow(0 24px 60px rgba(10,31,92,0.12));
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-illustration { display: none; }
+    }
 
     .hero-tag {
       font-family: var(--mono);
@@ -671,29 +700,171 @@
 <!-- HERO -->
 <section id="hero">
   <div class="hero-inner">
-    <div class="hero-tag">Cybersecurity Analyst · KPMG India</div>
-    <h1>Raumit Raj<br /><span class="accent">Securing the</span> Digital World<span class="blink"></span></h1>
-    <p class="hero-sub">
-      Cybersecurity & GRC professional specialising in Third-Party Risk Management, IT General Controls, and Data Privacy compliance under ISO 27001 (ISMS), ISO 27701 (PIMS), NIST CSF, and the DPDP Act 2023.
-    </p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="mailto:raumitraj.elec.gndu@gmail.com">▶ Get In Touch</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/raumit-raj/" target="_blank" rel="noopener">↗ LinkedIn</a>
+
+    <!-- LEFT: Text -->
+    <div class="hero-text">
+      <div class="hero-tag">Cybersecurity Analyst · KPMG India</div>
+      <h1>Raumit Raj<br /><span class="accent">Securing the</span> Digital World<span class="blink"></span></h1>
+      <p class="hero-sub">
+        Cybersecurity & GRC professional specialising in Third-Party Risk Management, IT General Controls, and Data Privacy compliance under ISO 27001 (ISMS), ISO 27701 (PIMS), NIST CSF, and the DPDP Act 2023.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="mailto:raumitraj.elec.gndu@gmail.com">▶ Get In Touch</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/raumit-raj/" target="_blank" rel="noopener">↗ LinkedIn</a>
+      </div>
+      <div class="status-bar">
+        <div class="stat">
+          <span class="stat-num">40+</span>
+          <span class="stat-label">TPRM Assessments</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">30+</span>
+          <span class="stat-label">Vendor Site Reviews</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">5+</span>
+          <span class="stat-label">Certifications</span>
+        </div>
+      </div>
     </div>
-    <div class="status-bar">
-      <div class="stat">
-        <span class="stat-num">40+</span>
-        <span class="stat-label">TPRM Assessments</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num">30+</span>
-        <span class="stat-label">Vendor Site Reviews</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num">5+</span>
-        <span class="stat-label">Certifications</span>
-      </div>
+
+    <!-- RIGHT: Cybersecurity Network Illustration -->
+    <div class="hero-illustration">
+      <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#dce8ff" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#eef3ff" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="nodeGrad" cx="40%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#4a90d9"/>
+            <stop offset="100%" stop-color="#0a1f5c"/>
+          </radialGradient>
+          <radialGradient id="centerGrad" cx="40%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#2e7df7"/>
+            <stop offset="100%" stop-color="#0a1f5c"/>
+          </radialGradient>
+          <radialGradient id="outerGrad" cx="40%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#c8d3f0"/>
+            <stop offset="100%" stop-color="#8999cc"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="softglow">
+            <feGaussianBlur stdDeviation="6" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Background circle -->
+        <circle cx="250" cy="250" r="230" fill="url(#bgGrad)"/>
+
+        <!-- Orbit rings -->
+        <circle cx="250" cy="250" r="160" fill="none" stroke="#c8d3f0" stroke-width="1" stroke-dasharray="4 8" opacity="0.6"/>
+        <circle cx="250" cy="250" r="100" fill="none" stroke="#8999cc" stroke-width="1" stroke-dasharray="3 6" opacity="0.4"/>
+
+        <!-- Connection lines — outer to center -->
+        <line x1="250" y1="250" x2="90"  y2="130" stroke="#4a90d9" stroke-width="1.5" opacity="0.35"/>
+        <line x1="250" y1="250" x2="410" y2="130" stroke="#4a90d9" stroke-width="1.5" opacity="0.35"/>
+        <line x1="250" y1="250" x2="90"  y2="370" stroke="#4a90d9" stroke-width="1.5" opacity="0.35"/>
+        <line x1="250" y1="250" x2="410" y2="370" stroke="#4a90d9" stroke-width="1.5" opacity="0.35"/>
+        <line x1="250" y1="250" x2="250" y2="60"  stroke="#2e7df7" stroke-width="1.5" opacity="0.35"/>
+        <line x1="250" y1="250" x2="250" y2="440" stroke="#2e7df7" stroke-width="1.5" opacity="0.35"/>
+        <line x1="250" y1="250" x2="60"  y2="250" stroke="#2e7df7" stroke-width="1.5" opacity="0.35"/>
+        <line x1="250" y1="250" x2="440" y2="250" stroke="#2e7df7" stroke-width="1.5" opacity="0.35"/>
+
+        <!-- Mid-ring lines -->
+        <line x1="250" y1="150" x2="150" y2="250" stroke="#8999cc" stroke-width="1" opacity="0.3"/>
+        <line x1="250" y1="150" x2="350" y2="250" stroke="#8999cc" stroke-width="1" opacity="0.3"/>
+        <line x1="250" y1="350" x2="150" y2="250" stroke="#8999cc" stroke-width="1" opacity="0.3"/>
+        <line x1="250" y1="350" x2="350" y2="250" stroke="#8999cc" stroke-width="1" opacity="0.3"/>
+
+        <!-- Outer nodes -->
+        <!-- Top -->
+        <circle cx="250" cy="62"  r="22" fill="url(#nodeGrad)" filter="url(#glow)" opacity="0.92"/>
+        <text x="250" y="67" text-anchor="middle" font-size="16" fill="#fff" font-family="DM Mono,monospace">🛡</text>
+
+        <!-- Bottom -->
+        <circle cx="250" cy="438" r="22" fill="url(#nodeGrad)" filter="url(#glow)" opacity="0.92"/>
+        <text x="250" y="443" text-anchor="middle" font-size="16" fill="#fff" font-family="DM Mono,monospace">📋</text>
+
+        <!-- Left -->
+        <circle cx="62"  cy="250" r="22" fill="url(#nodeGrad)" filter="url(#glow)" opacity="0.92"/>
+        <text x="62"  y="255" text-anchor="middle" font-size="16" fill="#fff" font-family="DM Mono,monospace">🔐</text>
+
+        <!-- Right -->
+        <circle cx="438" cy="250" r="22" fill="url(#nodeGrad)" filter="url(#glow)" opacity="0.92"/>
+        <text x="438" y="255" text-anchor="middle" font-size="16" fill="#fff" font-family="DM Mono,monospace">☁</text>
+
+        <!-- Corner nodes -->
+        <circle cx="92"  cy="132" r="18" fill="url(#outerGrad)" opacity="0.85"/>
+        <text x="92"  y="137" text-anchor="middle" font-size="13" fill="#fff" font-family="DM Mono,monospace">🔍</text>
+
+        <circle cx="408" cy="132" r="18" fill="url(#outerGrad)" opacity="0.85"/>
+        <text x="408" y="137" text-anchor="middle" font-size="13" fill="#fff" font-family="DM Mono,monospace">📊</text>
+
+        <circle cx="92"  cy="368" r="18" fill="url(#outerGrad)" opacity="0.85"/>
+        <text x="92"  y="373" text-anchor="middle" font-size="13" fill="#fff" font-family="DM Mono,monospace">🌐</text>
+
+        <circle cx="408" cy="368" r="18" fill="url(#outerGrad)" opacity="0.85"/>
+        <text x="408" y="373" text-anchor="middle" font-size="13" fill="#fff" font-family="DM Mono,monospace">⚙</text>
+
+        <!-- Mid-ring nodes -->
+        <circle cx="250" cy="150" r="14" fill="#4a90d9" opacity="0.7"/>
+        <circle cx="250" cy="350" r="14" fill="#4a90d9" opacity="0.7"/>
+        <circle cx="150" cy="250" r="14" fill="#4a90d9" opacity="0.7"/>
+        <circle cx="350" cy="250" r="14" fill="#4a90d9" opacity="0.7"/>
+
+        <!-- Center node — main hub -->
+        <circle cx="250" cy="250" r="52" fill="url(#centerGrad)" filter="url(#softglow)" opacity="0.95"/>
+        <circle cx="250" cy="250" r="44" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.25"/>
+        <!-- Shield icon in center -->
+        <path d="M250 220 L272 230 L272 252 Q272 268 250 278 Q228 268 228 252 L228 230 Z"
+              fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" opacity="0.9"/>
+        <path d="M243 251 L248 257 L258 244"
+              fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Floating label badges -->
+        <rect x="148" y="42" width="88" height="22" rx="11" fill="#0a1f5c" opacity="0.85"/>
+        <text x="192" y="57" text-anchor="middle" font-size="10" fill="#dce8ff" font-family="DM Mono,monospace" letter-spacing="0.05em">ISO 27001</text>
+
+        <rect x="274" y="420" width="78" height="22" rx="11" fill="#0a1f5c" opacity="0.85"/>
+        <text x="313" y="435" text-anchor="middle" font-size="10" fill="#dce8ff" font-family="DM Mono,monospace" letter-spacing="0.05em">NIST CSF</text>
+
+        <rect x="10" y="196" width="68" height="22" rx="11" fill="#1a4db8" opacity="0.85"/>
+        <text x="44" y="211" text-anchor="middle" font-size="10" fill="#fff" font-family="DM Mono,monospace" letter-spacing="0.05em">TPRM</text>
+
+        <rect x="422" y="196" width="68" height="22" rx="11" fill="#1a4db8" opacity="0.85"/>
+        <text x="456" y="211" text-anchor="middle" font-size="10" fill="#fff" font-family="DM Mono,monospace" letter-spacing="0.05em">DPDP</text>
+
+        <!-- Animated pulse on center -->
+        <circle cx="250" cy="250" r="52" fill="none" stroke="#2e7df7" stroke-width="2" opacity="0">
+          <animate attributeName="r" values="52;80;52" dur="3s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.5;0;0.5" dur="3s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Data packets travelling along lines -->
+        <circle r="4" fill="#2e7df7" opacity="0.8">
+          <animateMotion dur="3s" repeatCount="indefinite" path="M250,250 L250,62"/>
+          <animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="4" fill="#4a90d9" opacity="0.8">
+          <animateMotion dur="3.5s" repeatCount="indefinite" path="M250,250 L438,250"/>
+          <animate attributeName="opacity" values="0;1;0" dur="3.5s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="4" fill="#2e7df7" opacity="0.8">
+          <animateMotion dur="4s" repeatCount="indefinite" path="M250,250 L92,368"/>
+          <animate attributeName="opacity" values="0;1;0" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="4" fill="#4a90d9" opacity="0.8">
+          <animateMotion dur="2.8s" repeatCount="indefinite" path="M250,250 L408,132"/>
+          <animate attributeName="opacity" values="0;1;0" dur="2.8s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
     </div>
+
   </div>
 </section>
 
